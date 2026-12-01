@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.senai.infob.backend.projeto_comercio.models.Usuario;
@@ -24,5 +25,14 @@ public class UsuarioController {
     @GetMapping("/count")
     public Long count() {
         return usuarioService.count();
+    }
+
+    @PostMapping("/login")
+    public String login(@RequestParam String email, @RequestParam String senha) {
+        boolean logou = usuarioService.login(email, senha);
+        if (logou) {
+            return "Login efetuado.";
+        }
+        return "Credenciais inválidas.";
     }
 }
